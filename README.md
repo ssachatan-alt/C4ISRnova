@@ -1,76 +1,126 @@
-# AllergyShield — Intelligent Allergy Detection & Ingredient Safety Scanner
+# C4ISRnova — Tactical Geospatial & C4ISR "God's Eye" Situational Awareness Dashboard
 
-**AllergyShield** is a production-grade, clinical-grade web application engineered to protect individuals with life-threatening food allergies, environmental hypersensitivities, and drug allergies through intelligent multi-modal OCR scanning, longitudinal progression tracking, and laboratory report digitization.
-
----
-
-## 🌟 Key Architecture & Capabilities
-
-### 1. Interactive Patient Allergy Profile & Risk Matrix (Module 1)
-- **4 Clinical Categories**: Food & Dietary, Environmental / Pollen, Medication & Drugs, and Contact & Cosmetic.
-- **Severity Stratification**:
-  - 🔴 **Anaphylactic Risk** (High vigilance, life-threatening systemic reactivity)
-  - 🟠 **High Risk**
-  - 🟡 **Moderate**
-  - 🟢 **Mild**
-- **Cross-Reactivity Knowledge Graph**:
-  - Birch Tree Pollen (*Bet v 1*) $\rightarrow$ Stone Fruit / Apple Oral Allergy Syndrome (PR-10 protein homology)
-  - Peanut $\rightarrow$ Lupin & Legume co-sensitization
-  - Latex $\rightarrow$ Avocado / Banana / Kiwi syndrome
-- **Biochemical Derivative Mapping**: Automatically flags hidden additives such as:
-  - *Dairy*: Casein, sodium caseinate, whey protein isolate, lactalbumin, curds, ghee.
-  - *Egg*: Ovalbumin, ovomucoid, lysozyme, globulin, vitellin.
-  - *Peanut*: Arachis oil, peanut flour, groundnut meal.
-  - *Gluten*: Spelt, semolina, durum, farro, kamut, barley malt, triticale.
-  - *Soy*: Soy lecithin, textured vegetable protein (TVP), miso, shoyu, edamame.
-  - *Shellfish*: Tropomyosin, glucosamine, chitin, krill.
-
-### 2. Physical Lab Report Uploader & OCR Parser (Module 2)
-- **Multi-Modal Document Parsing**: Handles messy laboratory printouts (Blood Specific IgE panels and Skin Prick Test sheets) via Gemini Vision / Clinical OCR engine.
-- **Side-by-Side Verification Screen**: Displays extracted biomarkers in editable cards allowing patients and clinicians to verify measured concentrations (`kU/L` or `mm wheal`), reference ranges, and severity interpretations before committing.
-- **Auto-Sync to Medical Record**: Positively identified biomarkers automatically sync into the patient's active permanent allergy matrix.
-
-### 3. Live Camera / Photo Ingredient Safety Scanner (Module 3)
-- **Real-Time Optical Viewfinder**: Built with HTML5 `getUserMedia` camera stream with corner reticle brackets and animated laser scanline HUD.
-- **Negative Allergen Claim Protection**: Intelligently ignores false-positive phrases like *"100% Free from Peanuts"* or *"Certified Dairy-Free"*.
-- **Instant Visual Verdict**:
-  - 🔴 **ALLERGEN HAZARD**: Immediate warning tag identifying exact matching allergens and biochemical derivatives.
-  - 🟡 **CAUTION**: Cross-contamination warnings (*"May contain traces of..."*, *"Manufactured in a shared facility..."*).
-  - 🟢 **VERIFIED SAFE**: Clean verdict with full parsed ingredient breakdown.
-- **Automatic History Logging**: Saves audits directly into SQLite.
-
-### 4. Multi-Year Progression Tracker (Module 1 Part B)
-- **Chronological Timeline (2021–2026)**: Tracks allergic episodes, clinical interventions (e.g., EpiPen 0.3mg IM, Solu-Medrol, Antihistamines), and seasonal environmental triggers (e.g., pollen counts $\ge 11.8\text{ grains/m}^3$).
-- **Incident Logger**: Record new acute episodes with severity, intervention, and context.
-
-### 5. Emergency Allergy Medical Passport
-- Clean, printable emergency summary detailing patient demographics, supervising immunologist, emergency contacts, confirmed anaphylactic triggers, and 4-step emergency epinephrine protocol.
+> **Aim: "To bring everything in one place"**  
+> **Lead Architect & Developer: S SACHATAN** &bull; [ssachatan26@gmail.com](mailto:ssachatan26@gmail.com)
 
 ---
 
-## 🛠 Tech Stack
+## 🛰️ Project Overview
 
-- **Framework**: Next.js 16 (App Router) + React 19 + TypeScript
-- **Styling**: Tailwind CSS v4, Plus Jakarta Sans & Space Grotesk typography
-- **Icons & Micro-interactions**: Lucide Icons, Framer Motion
-- **Database**: SQLite via Prisma ORM (`prisma/schema.prisma`)
-- **Vision & AI**: Google GenAI SDK (`@google/genai`) with `gemini-3.8-flash` & High-Accuracy Clinical Engine Fallback
+**C4ISRnova** is a production-ready, zero-backend Tactical Geospatial & C4ISR "God's Eye" Situational Awareness Dashboard and Global Weather Station. It unites orbital reconnaissance, live meteorological telemetry across all 195+ countries, Doppler radar precipitation mapping, military optical sensor emulations, and real-time military asset tracking into a single, cohesive command center.
+
+Requiring **zero backend setup** and **zero API keys**, C4ISRnova runs directly on pure, modular vanilla web technologies: HTML5, Tailwind CSS, Leaflet.js, and the Web Audio API.
 
 ---
 
-## 🚀 Getting Started
+## 🌟 Core Architecture & Capabilities
 
-### 1. Install Dependencies & Seed Database
-```bash
-npm install
-npm run seed
+### 1. 🗺️ Map Engine & Switchable Basemaps (100vw × 100vh)
+- **Dark Tactical Theme**: Custom `#080b11` tactical background with default Leaflet zoom and attribution controls removed for an uninterrupted HUD.
+- **Switchable Basemaps**:
+  - **ESRI World Imagery**: High-resolution optical satellite reconnaissance.
+  - **CartoDB Dark Matter**: Tactical low-light vector map.
+  - **OpenTopoMap**: Detailed topographic terrain with elevation contours.
+
+### 2. 🎯 "God's Eye" Optical Sensor Filters & Centered Reticle
+- **Fixed Center HUD Reticle**: Fixed vector crosshair (`pointer-events: none`) with corner L-brackets, millimeter tick marks, outer degree azimuth ring (000°, 090°, 180°, 270°), concentric range circles, and live coordinate readout.
+- **Sensor Filter Modes**:
+  - `NORMAL`: Natural optical satellite imagery.
+  - `NVG (Night Vision)`: Gen-3 phosphor green glow with bloom and vignette.
+  - `FLIR (White-Hot)`: Inverted thermal sensor simulation with high-temperature signatures in white.
+  - `FLIR (Black-Hot)`: High-contrast thermal sensor simulation with hot signatures in dark tones.
+  - `CRT SCANLINES`: Toggleable scanline raster overlay with edge vignette.
+- **Simulated Optical Altitude & GSD**: Dynamically computed based on map zoom levels, scaling from **450.0 KM (LEO Orbital Satellite)** down through **18.5 KM (FL600 Stratospheric ISR)** to **1,200 M (Low-Altitude Tactical CAS)** with ground sample distance (GSD) resolution readouts.
+
+### 3. 📡 Live Strategic METOC & CAS Viability (Open-Meteo API)
+- Real-time weather parameters: Temperature, Barometric Surface Pressure, Cloud Ceiling / Cover %, Surface Visibility, and Relative Humidity.
+- **Rotating Wind Vector Compass**: Dynamic compass dial with an arrow needle rotating to the exact wind direction, displaying heading and speed in knots.
+- **Tactical Flight / CAS Readiness Matrix**:
+  - 🟢 **OPTIMAL (Green)**: Wind < 20 kts, Visibility > 5 km (`ALL AIR ASSETS CLEARED`).
+  - 🟡 **MARGINAL (Amber)**: Wind 20–30 kts, Visibility 2–5 km (`PILOT DISCRETION / RESTRICTED`).
+  - 🔴 **ADVERSE (Red)**: Wind > 30 kts or Visibility < 2 km (`NO-FLY HAZARD ADVISORY`).
+
+### 4. 🌧️ Real-Time Doppler Radar (RainViewer API)
+- Fetches live precipitation radar frames from RainViewer's public API without API keys.
+- Overlay toggle with opacity control and timeline playback (play/pause animation, frame stepper, dBZ reflectivity key).
+
+### 5. ⚡ Strategic Sector Quick-Jump Command Bar
+One-click tactical jump buttons with smooth cinematic `map.flyTo()` animations and automatic weather scanning:
+1. **Siachen Glacier** (`35.4212°N, 77.1095°E`, Zoom 12 — High-Altitude Sector)
+2. **Strait of Malacca** (`2.5000°N, 101.5000°E`, Zoom 9 — Maritime Choke Point)
+3. **Galwan Valley** (`34.7570°N, 78.2000°E`, Zoom 12 — Northern Border LAC)
+4. **Suez Canal** (`30.7050°N, 32.3440°E`, Zoom 11 — Global Maritime Artery)
+5. **Andaman & Nicobar Straits** (`11.6670°N, 92.7350°E`, Zoom 9 — Bay of Bengal Command)
+6. **Taiwan Strait** (`24.2000°N, 119.5000°E`, Zoom 8 — Littoral Corridor)
+7. **Strait of Hormuz** (`26.5667°N, 56.2500°E`, Zoom 9 — Persian Gulf Gate)
+8. **Bab-el-Mandeb** (`12.5833°N, 43.3333°E`, Zoom 10 — Red Sea Chokepoint)
+
+### 6. 🌍 Clean Global Weather Station (195+ Countries)
+- **Clean, Minimalist UI**: Big clear temperature display, animated condition icon, 6-card metrics grid (Humidity, Wind, Pressure, UV Index, Sunrise, Sunset), 24-hour hourly forecast strip, and 7-day strategic forecast.
+- **Global City Search Bar**: Instant real-time autocompletion across every country on Earth using Open-Meteo Geocoding.
+- **Auto-Detect Location Guesser**: One-click live location detection via browser GPS (`navigator.geolocation`) with automatic IP geolocation fallback.
+- **Universal Multi-Language Engine**: Full translation across **10 languages**:
+  - 🇬🇧 English &bull; 🇪🇸 Español &bull; 🇫🇷 Français &bull; 🇩🇪 Deutsch &bull; 🇮🇳 हिन्दी &bull; 🇯🇵 日本語 &bull; 🇷🇺 Русский &bull; 🇸🇦 العربية &bull; 🇨🇳 中文 &bull; 🇧🇷 Português
+
+### 7. 🎖️ Simulated Tactical C4ISR Tracks
+- Real-time kinematic tracking of reconnaissance & patrol assets:
+  - `REAPER-01` (MQ-9A UAV)
+  - `POSEIDON-4` (P-8I Neptune ASW)
+  - `SENTINEL-AWACS` (E-3G Sentry)
+  - `SHADOW-9` (RQ-4B Global Hawk)
+  - `TF-SUEZ 50` (Guided Missile Destroyer)
+- NATO MIL-STD style symbology, velocity vectors, and interactive telemetry popups.
+
+### 8. 🔊 Web Audio API Tactical Sound Synthesizer
+- Zero-asset synthesized sound effects for tactical immersion: mechanical switch clicks, dual-frequency sonar/radar pings, targeting lock confirmation chimes, frequency sensor sweeps, and advisory alerts (with master mute toggle).
+
+---
+
+## 📁 Repository Structure
+
+```
+C4ISRnova/
+├── index.html            # Main unified viewport (Map, Weather Station, Developer Dossier)
+├── css/
+│   └── tactical.css      # Military glassmorphism, optical filters, and clean weather styles
+├── js/
+│   ├── app.js            # Main application orchestrator & Leaflet engine
+│   ├── weather-app.js    # Clean global weather app, 10-language dictionary, search & guesser
+│   ├── metoc.js          # Open-Meteo telemetry fetcher & CAS viability calculator
+│   ├── radar.js          # RainViewer Doppler radar client & animation loop
+│   ├── tracks.js         # Simulated C4ISR air & maritime military tracks
+│   └── audio.js          # Web Audio API tactical sound synthesizer
+└── README.md             # Project documentation & architectural dossier
 ```
 
-### 2. Start the Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+---
 
-### 3. Optional: Configure Live Gemini Vision API Key
-Click **Settings** in the top navigation bar to input your Google Gemini API key. If left blank, AllergyShield runs automatically in the built-in clinical fallback engine.
+## 🚀 Quick Start (Zero Installation Required)
+
+Simply serve the directory with any static HTTP server or open `index.html` in any modern web browser:
+
+```bash
+# Using Python
+python -m http.server 8080
+
+# Using Node / npx
+npx serve -l 8080
+```
+
+Open your browser to:
+👉 **[http://localhost:8080](http://localhost:8080)**
+
+---
+
+## 👨‍💻 Developer & Project Dossier
+
+- **Lead Architect & Developer**: **S SACHATAN**
+- **Contact Email**: [ssachatan26@gmail.com](mailto:ssachatan26@gmail.com)
+- **Project Name**: **C4ISRnova**
+- **Core Mission**: *"To bring everything in one place"*
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
